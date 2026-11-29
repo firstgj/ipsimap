@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1b14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="입시맵">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>제과제빵 입시맵</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  신뢰가 먼저인 입시 정보 사이트 — 차분하고 정확하게
+   IDEA   제과 배합표: 학생부 요소를 재료처럼 비율로 계량해 결과를 굽는다
+   PICTURE 5등급 분포 띠 위에 내 위치가 찍히고, 대학별 판정이 바로 바뀌는 진단판
+   COLOUR 흰 바탕, 코코아 #2b1b14 넓은 띠, 버터 #f4c63d 보조, 라즈베리 #c8204f 강조
+   TYPE   Noto Sans KR 900 제목 + 400/500 본문
+   LAYOUT 노트북: 진단 입력 1/3 + 결과 2/3 / 폰: 제목 → 결과 → 입력 순 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16100c);--ink:light-dark(#2b1b14,#f5ece4);--sub:light-dark(#6e5a4e,#bba99c);--line:light-dark(#eadfd6,#3a2b22);--panel:light-dark(#fbf7f3,#211812);--cocoa:light-dark(#2b1b14,#0d0907);--butter:#f4c63d;--rasp:light-dark(#c8204f,#ff5c86);--ok:light-dark(#1f7a4d,#5fd39a);--mid:light-dark(#b7791f,#f4c63d);--hard:light-dark(#c8204f,#ff5c86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:124px}
+body{overflow-anchor:none;margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+body>nav{position:sticky;top:0;z-index:5;background:var(--cocoa);color:#fff;padding:0 max(5vw,16px)}
+nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px 20px;min-height:68px;padding-block:8px}
+nav .logo{justify-self:start}
+nav .who{display:inline-block;background:var(--butter);color:#2b1b14;font-weight:900;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.lockcard{max-width:640px;margin:0 auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 18px 40px -24px rgba(43,27,20,.45);position:relative}
+.lockicon{width:44px;height:44px;border-radius:12px;background:var(--butter);margin-bottom:12px;position:relative}
+.lockicon::before{content:"";position:absolute;left:13px;top:8px;width:18px;height:14px;border:3px solid #2b1b14;border-bottom:0;border-radius:10px 10px 0 0}
+.lockicon::after{content:"";position:absolute;left:10px;top:20px;width:24px;height:16px;background:#2b1b14;border-radius:4px}
+.lockrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.lockrow input{flex:1 1 200px;font:inherit;font-size:16px;min-height:52px;padding:0 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--bg);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+[hidden]{display:none!important}
+.navcta{justify-self:center;grid-column:2;grid-row:1}
+nav .menu{justify-self:end;grid-column:3;grid-row:1}
+.logo{font-weight:900;font-size:19px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:50% 50% 45% 45%;background:var(--butter);display:inline-block;box-shadow:inset -4px -3px 0 #d9a520}
+.menu{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:15px}
+.menu a{text-decoration:none;opacity:.85;padding:8px 0}.menu a:hover{opacity:1;text-decoration:underline}
+.navcta{display:inline-flex;align-items:center;min-height:46px;padding:0 24px;font-size:16px!important;border-radius:999px;background:var(--butter);color:#2b1b14;font-weight:900;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 0 rgba(244,198,61,.6);animation:pulse 2.4s ease-out infinite}
+.navcta:hover{background:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(244,198,61,.55)}70%{box-shadow:0 0 0 12px rgba(244,198,61,0)}100%{box-shadow:0 0 0 0 rgba(244,198,61,0)}}
+.hero{background:var(--cocoa);color:#fff;padding-bottom:120px}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.25;letter-spacing:-.02em;font-weight:900;margin:0 0 18px;max-width:none}
+h1 span{display:block}
+h1 .h1s{font-size:.62em;font-weight:700;color:var(--butter);margin-bottom:6px;letter-spacing:0}
+h1,h2,h3,p,li{word-break:keep-all;overflow-wrap:break-word}
+.lead{color:#e8dcd2;max-width:60ch;margin:0;font-size:17px}
+.meta{margin-top:18px;font-size:14px;color:#cdbcae}
+.meta b{color:var(--butter);font-weight:700}
+.tool{margin-top:-96px;padding-top:0}
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -24px rgba(43,27,20,.45)}
+.inputs{background:var(--panel);padding:24px;border-right:1px solid var(--line)}
+.result{padding:24px 28px}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:900}
+h3{font-size:19px;margin:0 0 12px;letter-spacing:-.01em}
+.small{font-size:14px;color:var(--sub)}
+label{display:block;font-weight:500;font-size:15px;margin:16px 0 6px}
+.row{display:flex;gap:10px;align-items:center}
+input[type=range]{flex:1;accent-color:var(--rasp);height:44px}
+input[type=number],select,input[type=search]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;padding:9px 10px;min-height:44px}
+input[type=number]{width:5.2em;text-align:right;font-variant-numeric:tabular-nums}
+select{width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.checks{display:grid;gap:2px;margin-top:6px}
+.checks label{display:flex;gap:10px;align-items:center;margin:0;font-weight:400;min-height:40px;cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:var(--rasp);flex:none}
+.score{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap}
+.big{font-size:clamp(52px,7vw,80px);font-weight:900;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:20px;font-weight:700;color:var(--sub);margin-left:4px}
+.verdict{font-size:17px;max-width:34ch}
+.dist{margin:22px 0 6px;position:relative;padding-top:34px}
+.bands{display:flex;height:46px;border-radius:10px;overflow:hidden}
+.bands div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#2b1b14;border-right:2px solid var(--bg)}
+.pin{position:absolute;top:0;transform:translateX(-50%);transition:left .35s ease;text-align:center}
+.pin span{display:inline-block;background:var(--rasp);color:#fff;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.pin::after{content:"";display:block;width:3px;height:52px;background:var(--rasp);margin:2px auto 0}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:4px}
+.stats .unis{grid-column:1/-1;margin:0}
+.rec{margin-top:18px;padding:16px 18px;border:1px solid var(--line);border-radius:14px}
+.rec .unis{margin-top:12px}
+.rec .pager{margin-top:12px}
+.rech{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-top:8px}
+.rech b{font-size:17px}
+.rech span{font-size:14px;color:var(--sub)}
+.unis{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.unis li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;color:#fff}
+.t0{background:#8a7a70}.t1{background:var(--ok)}.t2{background:var(--mid)}.t3{background:var(--hard)}.t4{background:#8a7a70}
+.uname{font-weight:700;line-height:1.35;overflow-wrap:anywhere}.uname small{display:block;font-weight:400;color:var(--sub);font-size:14px}
+.cut{font-size:14px;color:var(--sub);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:20px}
+.stats>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.stats>div b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats>div span{font-size:14px;color:var(--sub)}
+.fld{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;margin:0 4px 2px 0;white-space:nowrap}
+.fB{background:var(--butter);color:#2b1b14}.fH{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+td a{white-space:nowrap}
+.pick{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--butter);color:#2b1b14}
+.pickh{font-weight:900;font-size:18px}
+.pickrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:12px}
+.pick label{margin:8px 0 4px;color:#2b1b14}
+.pick select{background:#fff;color:#2b1b14;border-color:#2b1b14}
+.pager{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.pager button{font:inherit;min-width:44px;min-height:44px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--bg);color:var(--ink);cursor:pointer}
+.pager button[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.pager button:disabled{opacity:.35;cursor:default}
+.pick-btn{font:inherit;font-size:14px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.gap{margin-top:14px;padding:20px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.gap ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+.gap li b{color:var(--rasp)}
+.note{font-size:13px;color:var(--sub);margin-top:14px}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.ladder{display:grid;gap:18px}
+.ladder .lbl{font-size:14px;font-weight:700;margin-bottom:6px}
+.lb{display:flex;height:38px;border-radius:8px;overflow:hidden;position:relative}
+.lb div{display:flex;align-items:center;justify-content:center;font-size:13px;color:#2b1b14;font-weight:700;border-right:2px solid var(--bg)}
+.lb .mk{position:absolute;top:-6px;bottom:-6px;width:4px;background:var(--rasp);border-radius:2px;transition:left .35s ease;border:0}
+.convout{font-size:clamp(40px,5vw,60px);font-weight:900;line-height:1;margin:6px 0}
+.dbtools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dbtools input{flex:1 1 220px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:14px;color:var(--sub);font-weight:500;border-bottom:2px solid var(--ink);padding:10px 8px}
+td{border-bottom:1px solid var(--line);padding:12px 8px;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cal{background:var(--panel)}
+.days{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:0 48px}
+.days li{display:grid;grid-template-columns:7.2em minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.days .d{font-size:22px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.days .dd{font-size:14px;font-weight:700;color:var(--rasp);white-space:nowrap}
+.days .past{opacity:.45}
+.days small{display:block;color:var(--sub);font-size:14px}
+.news{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.news li{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.news .nm{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--sub)}
+.news .nc{background:var(--butter);color:#2b1b14;font-weight:700;padding:2px 9px;border-radius:999px}
+.news a{text-decoration:none}.news a:hover b{text-decoration:underline}
+.news b{font-size:17px;line-height:1.4}
+.news p{margin:0;font-size:15px}
+.news small{color:var(--sub);font-size:13px;margin-top:auto}
+.cta{background:var(--butter);color:#2b1b14}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}
+.cta h2{max-width:none;font-size:clamp(22px,2.6vw,32px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:12px;background:#2b1b14;color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.btn:hover{background:var(--rasp)}
+.cta ul{margin:0;padding-left:20px;display:grid;gap:6px}
+footer{background:var(--cocoa);color:#d9cabd;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:24px}
+footer b{color:#fff;display:block;margin-bottom:6px;font-size:15px}
+footer a{color:#fff}
+@media(max-width:980px){nav .wrap{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}nav .menu{grid-column:1/-1;grid-row:2;justify-self:center}}
+@media(max-width:860px){.board{grid-template-columns:minmax(0,1fr)}.inputs{border-right:0;border-bottom:1px solid var(--line)}.conv,.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav .wrap{grid-template-columns:auto auto;justify-content:space-between}nav .navcta{grid-column:2;padding:0 14px;font-size:14px!important}.pickrow{grid-template-columns:minmax(0,1fr)}.menu{display:none}.result,.inputs{padding:18px}.unis li{grid-template-columns:auto minmax(0,1fr);align-items:start;gap:8px 10px;padding:12px}.unis .uname{font-size:15px}.unis .uname small{font-size:13px;margin-top:2px}.unis .pick-btn{grid-column:1/-1;justify-self:stretch;min-height:40px}.unis .cut{grid-column:1/-1;text-align:left}.bands div{font-size:12px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--sub);flex:none}.days li{grid-template-columns:5.6em minmax(0,1fr)}.days .dd{grid-column:2}.days .d{font-size:18px}}
+.addon{margin-top:18px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px 28px;box-shadow:0 18px 40px -28px rgba(43,27,20,.35)}
+.minis{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mini{font:inherit;font-size:13px;font-weight:500;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+.mini:hover{border-color:var(--ink)}
+.mini[aria-pressed=true]{background:var(--butter);color:#2b1b14;border-color:#d9a520;font-weight:700}
+.semrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.semrow select{width:auto;flex:0 0 auto}
+.btn.sm{min-height:44px;font-size:15px;padding:0 18px;border:0;cursor:pointer;font-family:inherit}
+.semgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+.semgrid svg{width:100%;height:auto;display:block}
+.semlist{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.semlist li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--sub);margin-top:4px}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+.favsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:16px}
+.favsum>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.favsum b{display:block;font-size:24px;font-weight:900;font-variant-numeric:tabular-nums}.favsum span{font-size:14px;color:var(--sub)}
+.favtip{margin-top:12px;padding:12px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.empty{padding:18px;border:1px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;color:var(--sub);text-align:center}
+.certgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:18px}
+.ccard{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px}
+.facts{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.ccard .small b{color:var(--ink)}
+.ivbox{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:22px}
+.ivq{margin-top:14px;padding:20px;border-radius:14px;background:var(--cocoa);color:#fff}
+.ivq .nc{display:inline-block;background:var(--butter);color:#2b1b14;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px}
+.ivq p{font-size:clamp(19px,2.4vw,24px);font-weight:700;line-height:1.45;margin:10px 0 6px}
+.ivq small{color:#cdbcae;font-size:13px}
+.ivctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.ivctl .clock{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;margin-left:auto}
+.ivctl .clock.on{color:var(--rasp)}
+textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 30%,transparent);border-radius:12px;padding:12px}
+#sumT{font-size:14px;line-height:1.6;background:var(--panel);min-height:16em}
+.sendbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:start;margin-top:12px}
+.sendbox ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.dlg{position:fixed;inset:0;z-index:20;background:rgba(20,12,8,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+@media(min-width:700px){.dlg{align-items:center}}
+.dlgc{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:18px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.dlgc h3{font-size:22px;margin:0}
+.dlgc dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:16px 0;font-size:15px}
+.dlgc dt{color:var(--sub)}.dlgc dd{margin:0;font-weight:500}
+.dlgc .same{margin:6px 0 0;padding-left:20px;font-size:15px}
+.dlgx{float:right;font:inherit;font-size:22px;line-height:1;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;margin:-8px -8px 0 8px}
+@media(max-width:860px){.semgrid,.sendbox{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack td[data-l="내 판정"]{flex-wrap:wrap;align-items:center;justify-content:flex-end}.stack td[data-l="내 판정"]::before{margin-right:auto}.stack td .minis{flex-basis:100%;justify-content:flex-end;margin-top:2px}.addon{padding:18px}.mini{min-height:38px}.ivctl .clock{margin-left:0;width:100%}.dlgc{padding:20px}}
+body>nav .menu{grid-column:1/-1;grid-row:2;justify-self:stretch;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;padding:0 0 10px;margin-top:-2px;justify-content:center;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body>nav .menu::-webkit-scrollbar{display:none}
+body>nav .logo{white-space:nowrap}
+@media(max-width:400px){body>nav .logo{font-size:17px;gap:6px}body>nav .logo i{width:18px;height:18px}}
+body>nav .menu a{flex:none;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.1);opacity:1;font-size:14px;font-weight:500;white-space:nowrap;text-decoration:none}
+body>nav .menu a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+body>nav .menu a.on{background:var(--butter);color:#2b1b14;font-weight:700}
+@media(max-width:1100px){body>nav .menu{justify-content:flex-start;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}}
+@media(prefers-reduced-motion:reduce){.navcta{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+body>nav .mnav{grid-column:1/-1;grid-row:2;position:relative;min-width:0}body>nav .mar{position:absolute;top:0;bottom:10px;width:46px;border:0;padding:0;cursor:pointer;color:#fff;font:700 26px/1 system-ui,sans-serif;display:flex;align-items:center;z-index:1}body>nav .mar.r{right:0;justify-content:flex-end;padding-right:4px;background:linear-gradient(to right,transparent,var(--cocoa) 60%)}body>nav .mar.l{left:0;justify-content:flex-start;padding-left:4px;background:linear-gradient(to left,transparent,var(--cocoa) 60%)}body>nav .mar.r span,body>nav .mar.l span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun,#f4c63d);color:#14213d;font-size:20px}body>nav .mar.r span{animation:nudge 1.2s ease-in-out 3}@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}@media(max-width:1100px){body>nav .mar.r{right:calc(-1*max(5vw,16px))}body>nav .mar.l{left:calc(-1*max(5vw,16px))}}@media(prefers-reduced-motion:reduce){body>nav .mar span{animation:none!important}}
+body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#2b1b14;border-top:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left))}.tabbar a,.tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;color:rgba(255,255,255,.72);font:500 12px/1.1 "Noto Sans KR",system-ui,sans-serif;text-decoration:none;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.tabbar svg{width:24px;height:24px}.tabbar .on{color:#f4c63d;font-weight:700}.tabbar .acad span.i{display:grid;place-items:center;width:34px;height:34px;margin-top:-2px;border-radius:50%;background:#f4c63d;color:#2b1b14}.tabbar .acad svg{width:21px;height:21px}.tabbar .acad{color:#fff}@media(min-width:900px){.tabbar{left:50%;right:auto;transform:translateX(-50%);width:520px;border-radius:18px 18px 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0}}.sheet{position:fixed;inset:0;z-index:30;background:rgba(10,12,20,.55);display:flex;align-items:flex-end;justify-content:center}.sheetc{background:var(--bg);color:var(--ink);width:min(520px,100%);max-height:86vh;overflow:auto;border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -20px 50px -20px rgba(0,0,0,.5)}.sheetc .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}.sheetc h3{margin:0 0 2px;font-size:18px}.sheetc .sub{margin:0 0 12px;font-size:13px;color:var(--sub)}.sheetc ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}.sheetc li a,.sheetc li button{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:14px;color:inherit;background:var(--bg);text-decoration:none;font:inherit;cursor:pointer}.sheetc li .i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--panel);color:var(--ink)}.sheetc li .i svg{width:22px;height:22px}.sheetc li b{display:block;font-size:15px}.sheetc li small{display:block;font-size:13px;color:var(--sub);overflow-wrap:anywhere}.sheetc li.hot a .i,.sheetc li.inst button .i{background:#f4c63d;color:#2b1b14}.sheetc .close{display:block;width:100%;margin-top:12px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.sheetc .iosnote{font-size:13px;color:var(--sub);margin:8px 2px 0}@media(min-width:700px){.sheet{align-items:center}.sheetc{border-radius:20px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>제과제빵 입시맵</a>
+<div class="mnav"><button class="mar l" type="button" aria-label="메뉴 왼쪽으로" hidden>‹</button>
+  <div class="menu" id="menu" aria-label="카테고리"><a href="#diag">성적 진단</a><a href="#sem">학기 기록</a><a href="#db">대학 정보</a><a href="#fav">관심 학과</a><a href="#schedule">입시 일정</a><a href="#cert">기능사 준비</a><a href="#iv">면접 연습</a><a href="#newsSec">입시 소식</a><a href="#send">결과 보내기</a></div>
+  <button class="mar r" type="button" aria-label="메뉴 오른쪽으로 더 보기" hidden>›</button></div>
+  <a class="navcta" href="https://url.kr/9nlh29" target="_blank" rel="noopener">무료 입시 상담 예약</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <h1><span class="h1s">전국 제과제빵·호텔조리 학과</span><span>내 5등급 성적으로</span><span>갈 수 있는 곳을 확인하세요</span></h1>
+  <p class="lead">전국 <b id="cntU">115</b>개 대학의 관련 학과를 한곳에 모았습니다. 2028학년도부터 바뀌는 5등급제 내신과 학생부 기록을 넣으면 내 위치와 목표 대학에 맞춘 보완점을 바로 보여드려요.</p>
+  <p class="meta">정보 기준일 <b id="today">2026.11.27</b> · 대학 정보와 일정은 매주 자동 확인 후 갱신</p>
+</div></header>
+
+<section class="band tool" id="lock"><div class="wrap">
+  <form class="lockcard" id="lockForm" autocomplete="off">
+    <div class="lockicon" aria-hidden="true"></div>
+    <h2>수강생 전용 성적 진단</h2>
+    <p>5등급제 성적 진단, 학과별 참고 합격선, 추천 학과, 전국 학과 정보는 퍼스트바리스타제과제빵학원 수강생에게만 제공돼요. 학원에서 받은 수강생 코드를 입력하세요.</p>
+    <div class="lockrow"><label for="lockCode" class="sr">수강생 코드</label><input id="lockCode" type="password" placeholder="수강생 코드" autocapitalize="none" autocomplete="off" spellcheck="false" required><button class="btn" type="submit">열기</button></div>
+    <p class="small" id="lockMsg" role="status"></p>
+    <p class="small">코드가 없다면 <a href="https://url.kr/9nlh29" target="_blank" rel="noopener">무료 입시 상담</a>을 예약해 주세요. 문의 062-714-2605</p>
+  </form>
+</div></section>
+
+<section class="band tool" id="diag" hidden><div class="wrap">
+  <div class="board">
+    <form class="inputs" id="f" autocomplete="off">
+      <h3>내 학생부 입력</h3>
+      <label for="avg">전 과목 평균 등급 (5등급제)</label>
+      <div class="row"><input type="range" id="avgR" min="1" max="5" step="0.1" value="2.8" aria-label="전 과목 평균 등급 슬라이더"><input type="number" id="avg" min="1" max="5" step="0.1" value="2.8"></div>
+      <label for="core">국·영·수 평균 등급</label>
+      <div class="row"><input type="range" id="coreR" min="1" max="5" step="0.1" value="3.1" aria-label="국영수 평균 등급 슬라이더"><input type="number" id="core" min="1" max="5" step="0.1" value="3.1"></div>
+      <label for="abs">미인정 결석·지각·조퇴 (회)</label>
+      <input type="number" id="abs" min="0" max="50" step="1" value="2">
+      <label>학생부 기록</label>
+      <div class="checks">
+        <label><input type="checkbox" id="c1" checked>진로희망이 제과제빵·외식으로 일관됨</label>
+        <label><input type="checkbox" id="c2" checked>전공 관련 동아리 활동</label>
+        <label><input type="checkbox" id="c3">제과기능사 취득</label>
+        <label><input type="checkbox" id="c4">제빵기능사 취득</label>
+        <label><input type="checkbox" id="c5">제과제빵·요리 대회 수상</label>
+        <label><input type="checkbox" id="c6" checked>세특에 식품·영양 탐구 기록</label>
+      </div>
+    </form>
+    <div class="result" aria-live="polite">
+      <div class="who" id="who" hidden></div>
+      <div class="score">
+        <div><div class="small">학생부 진단 등급</div><div class="big" id="idx">2.6<small>등급</small></div></div>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <div class="dist">
+        <div class="pin" id="pin"><span id="pinT">상위 30%</span></div>
+        <div class="bands" id="bands"></div>
+        <div class="scale"><span>상위 0%</span><span>34%</span><span>66%</span><span>90%</span><span>100%</span></div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="rec">
+        <div class="rech"><b>내 성적으로 지원 가능한 추천 학과</b><span id="recN"></span></div>
+        <div class="pickrow">
+          <div><label for="rReg">지역</label><select id="rReg"></select></div>
+          <div><label for="rUni">대학</label><select id="rUni"></select></div>
+        </div>
+        <ul class="unis" id="recL"></ul>
+        <div class="pager" id="recP" role="navigation" aria-label="추천 학과 페이지"></div>
+      </div>
+      <div class="pick">
+        <div class="pickh">목표 대학 선택</div>
+        <div class="pickrow">
+          <div><label for="tReg">지역</label><select id="tReg"></select></div>
+          <div><label for="target">대학</label><select id="target"></select></div>
+        </div>
+      </div>
+      <div class="gap" id="gap"></div>
+      <p class="note">참고 합격선: 4년제는 대학어디가의 2026학년도 학생부교과 일반전형 70% 컷, 전문대는 전문대학포털의 2026학년도 수시1차 일반전형 합격자 평균과 최저 등급의 중간값을 누적 비율 기준으로 5등급제에 맞춰 환산한 값입니다. 5등급제 첫 입시 결과가 나오면 실제 값으로 교체합니다.</p>
+    </div>
+  </div>
+  <div class="addon" id="sem">
+    <h3>학기별 성적 기록</h3>
+    <p class="small">위 진단판에 넣은 성적을 학기별로 저장해 두면 성적이 오르는지 내리는지 한눈에 볼 수 있어요. 이 기기에만 저장됩니다.</p>
+    <div class="semrow"><label for="semSel" class="sr">학기</label><select id="semSel"></select><button class="btn sm" id="semSave" type="button">지금 입력한 성적을 이 학기로 저장</button></div>
+    <p class="small" id="semMsg" role="status"></p>
+    <div class="semgrid">
+      <div><svg id="semChart" viewBox="0 0 340 170" role="img" aria-label="학기별 성적 추이 그래프"></svg><div class="legend"><span><i style="background:var(--rasp)"></i>전 과목</span><span><i style="background:var(--mid)"></i>국·영·수</span><span>위로 갈수록 좋은 등급</span></div></div>
+      <ul class="semlist" id="semList"></ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="db" hidden><div class="wrap">
+  <h2>전국 제과제빵·호텔조리 학과 정보</h2>
+  <p class="small" id="dbcount"></p>
+  <div class="dbtools">
+    <button class="chip ck" type="button" data-k="전체" aria-pressed="true">전체</button>
+    <button class="chip ck" type="button" data-k="4년제" aria-pressed="false">4년제</button>
+    <button class="chip ck" type="button" data-k="전문대" aria-pressed="false">전문대</button>
+    <button class="chip cf" type="button" data-f="B" aria-pressed="false">제과제빵 학과만</button>
+    <button class="chip cc" type="button" aria-pressed="false">합격선 공개 학과만</button>
+    <select id="rg" aria-label="지역 선택" style="width:auto"></select>
+    <input type="search" id="q" placeholder="대학명·학과 검색" aria-label="대학명 또는 학과 검색">
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th>대학</th><th>학과·전공</th><th>지역</th><th>구분</th><th>분야</th><th style="text-align:right">참고 합격선</th><th>내 판정</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="pager" id="pager" role="navigation" aria-label="학과 목록 페이지"></div>
+</div></section>
+
+<section class="band locked" id="fav" hidden><div class="wrap">
+  <h2>나의 관심 학과</h2>
+  <p class="small">추천 학과, 목표 대학, 학과 정보 표에서 <b>☆ 관심 학과</b>를 누르면 여기에 모여요. 4년제 수시는 최대 6곳까지 지원할 수 있어요.</p>
+  <div class="favsum" id="favSum"></div>
+  <p class="favtip" id="favTip"></p>
+  <ul class="unis" id="favL"></ul>
+</div></section>
+
+<section class="band cal" id="schedule"><div class="wrap">
+  <h2>놓치면 안 되는 입시 일정</h2>
+  <p class="small">대교협 2027·2028학년도 대학입학전형 기본사항 기준. 전문대 일정은 대학별로 다르니 학과 페이지에서 확인하세요.</p>
+  <ul class="days" id="days"></ul>
+</div></section>
+
+<section class="band locked" id="cert" hidden><div class="wrap">
+  <h2>제과·제빵기능사 준비</h2>
+  <p class="small">기능사 시험을 볼 학생은 시험 정보를 확인하고, 진행한 단계를 체크하세요. 체크한 내용은 이 기기에만 저장되고, 실기 합격을 체크하면 위 진단판의 기능사 취득에도 자동으로 반영돼요.</p>
+  <div class="certgrid">
+    <div class="ccard">
+      <h3>시험 한눈에 보기</h3>
+      <ul class="facts">
+        <li>한국산업인력공단 <b>상시 시험</b> · 회차별 일정과 접수는 큐넷에서</li>
+        <li>필기: 컴퓨터 시험(CBT), 4지선다 60문항 60분, 60점 이상 합격</li>
+        <li>필기 과목: 제과는 과자류, 제빵은 빵류 재료·제조 및 위생관리</li>
+        <li>필기 합격 후 2년 안에 실기에 합격하면 돼요</li>
+        <li>실기: 직접 만드는 작업형, 60점 이상 합격</li>
+        <li>목표: 2028 수시 원서접수(2027년 9월 20일) 전에 취득</li>
+      </ul>
+      <div class="minis"><a class="mini" href="https://www.q-net.or.kr/" target="_blank" rel="noopener">큐넷 일정·접수</a><a class="mini" href="https://url.kr/9nlh29" target="_blank" rel="noopener">학원 자격증반 상담</a></div>
+    </div>
+    <div class="ccard"><h3>제과기능사</h3><p class="small" id="cp0"></p><div class="checks" id="ck0"></div><div class="bar"><i id="pb0"></i></div></div>
+    <div class="ccard"><h3>제빵기능사</h3><p class="small" id="cp1"></p><div class="checks" id="ck1"></div><div class="bar"><i id="pb1"></i></div></div>
+  </div>
+</div></section>
+
+<section class="band locked" id="iv" hidden><div class="wrap">
+  <h2>면접 예상 질문 연습</h2>
+  <p class="small">질문을 뽑고 1분 타이머를 켠 뒤 소리 내어 답해 보세요. 답변 메모는 이 기기에만 저장돼요.</p>
+  <div class="ivbox">
+    <div class="minis" id="ivCat" role="group" aria-label="질문 분야"></div>
+    <div class="ivq"><span class="nc" id="ivC"></span><p id="ivQ" aria-live="polite"></p><small id="ivN"></small></div>
+    <div class="ivctl">
+      <button class="mini" type="button" id="ivPrev">‹ 이전</button>
+      <button class="mini" type="button" id="ivRand">다른 질문 뽑기</button>
+      <button class="mini" type="button" id="ivNext">다음 ›</button>
+      <button class="mini" type="button" id="ivT" aria-pressed="false">1분 타이머 시작</button>
+      <b class="clock" id="ivClock" role="timer">1:00</b>
+    </div>
+    <label for="ivM">내 답변 메모</label>
+    <textarea id="ivM" rows="4" placeholder="답변 핵심을 짧게 적어 두세요. 원장님과 면접 연습할 때 같이 봐요."></textarea>
+    <p class="small" id="ivS"></p>
+  </div>
+</div></section>
+
+<section class="band" id="newsSec"><div class="wrap">
+  <h2>제과제빵 입시 소식</h2>
+  <p class="small">입시 제도·일정 변화와 제과제빵·조리 학과 소식을 매일 오전·저녁 새로 모아 올립니다. 지난 소식은 아래 페이지 번호로 볼 수 있어요. 마지막 업데이트 <b id="newsUpd"></b></p>
+  <ul class="news" id="news"></ul>
+  <div class="pager" id="newsPager" role="navigation" aria-label="입시 소식 페이지"></div>
+</div></section>
+
+<section class="band locked" id="send" hidden><div class="wrap">
+  <h2>진단 결과 원장님께 보내기</h2>
+  <div class="sendbox">
+    <div>
+      <ol>
+        <li><b>결과 복사하기</b>를 누르세요.</li>
+        <li><b>카톡으로 보내기</b>를 누르면 결과가 복사되고 원장님 카톡 상담방이 열려요.</li>
+        <li>채팅방에 붙여넣고 <b>이름과 연락처</b>를 함께 적어 보내세요.</li>
+      </ol>
+      <div id="sNameBox" hidden><label for="sName">이름</label><input id="sName" type="search" placeholder="이름을 적어 주세요" autocomplete="off" style="width:100%"></div>
+      <div class="minis" style="margin-top:16px"><button class="btn sm" id="sumCopy" type="button">결과 복사하기</button><a class="btn sm ghost" id="smsGo" href="https://open.kakao.com/o/s1q7R1Yi" target="_blank" rel="noopener">카톡으로 보내기</a></div>
+      <p class="small" id="sumMsg" role="status"></p>
+    </div>
+    <div><label for="sumT" class="sr">보낼 진단 결과</label><textarea id="sumT" readonly rows="14"></textarea></div>
+  </div>
+</div></section>
+
+<section class="band cta" id="consult"><div class="wrap">
+  <div>
+    <h2>진단 결과로 면접 준비 및 입시 상담 받으세요.</h2>
+    <p>목표 대학에 맞춰 입시 준비, 제과·제빵기능사 일정, 학생부 보완 계획을 함께 세워 드립니다.</p>
+    <a class="btn" href="https://url.kr/9nlh29" target="_blank" rel="noopener">무료 입시 상담 예약</a>
+  </div>
+  <ul>
+    <li>광주 서구 상무중앙로 43 BYC빌딩 6층 방문 상담</li>
+    <li>다른 지역 학생은 온라인 상담 가능</li>
+    <li>상담 시간 매일 09:00–22:00</li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><b>퍼스트바리스타제과제빵학원 광주점</b><a href="https://gj.firstcoffee.co.kr/" target="_blank" rel="noopener">학원 홈페이지</a><br>문의 : <a href="tel:062-714-2605">062-714-2605</a></div>
+  <div><b>자료 출처</b>학과 목록과 입결: 대학어디가(한국대학교육협의회), 전문대학포털(한국전문대학교육협의회) 2026학년도 전년도 입시결과. 일정: 한국대학교육협의회 2027·2028학년도 대학입학전형 기본사항</div>
+  <div><b>안내</b>진단 결과는 참고용 추정치입니다. 실제 지원 전 반드시 대학 모집요강을 확인하세요.</div>
+</div></footer>
+
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="dlgc" id="dlgC"></div></div>
+
+<div class="tabbar" role="navigation" aria-label="하단 메뉴"><a href="#top" data-go="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M5.5 10v10h5v-6h3v6h5V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span>홈</span></a><a href="#diag" data-go="diag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>진단</span></a><a href="#schedule" data-go="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>일정</span></a><a href="#newsSec" data-go="newsSec"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 9h9M7.5 13h9M7.5 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>소식</span></a><button type="button" class="acad" id="acadBtn" aria-haspopup="dialog"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M7 11.5V16c0 1.4 2.2 3 5 3s5-1.6 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>학원</span></button></div>
+<div class="sheet" id="acad" hidden role="dialog" aria-modal="true" aria-labelledby="acadT"><div class="sheetc"><div class="grab"></div><h3 id="acadT">퍼스트바리스타제과제빵학원 광주점</h3><p class="sub">상담 · 문의 · 학원 채널</p><ul><li class="inst" id="instRow" hidden><button type="button" id="instBtn"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>홈 화면에 앱 설치</b><small>아이콘을 눌러 앱처럼 바로 열어요</small></span></button></li><li class="hot"><a href="https://url.kr/9nlh29" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 5.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>무료 상담 예약</b><small>네이버 예약으로 방문·온라인 상담</small></span></a></li><li><a href="https://open.kakao.com/o/s1q7R1Yi" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 2.6 1.7 4.8 4.2 6.1L6.5 21l4-2.4c.5.1 1 .1 1.5.1 5 0 9-3.2 9-7.2S17 4 12 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>카톡 상담</b><small>원장님과 1:1 카톡</small></span></a></li><li><a href="tel:062-714-2605"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><b>전화 문의</b><small>062-714-2605</small></span></a></li><li><a href="https://gj.firstcoffee.co.kr/" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.3 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.3-3.5-8.5s1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><b>홈페이지</b><small>gj.firstcoffee.co.kr</small></span></a></li><li><a href="https://www.youtube.com/@cafegeulbbang" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></span><span><b>유튜브</b><small>@cafegeulbbang</small></span></a></li><li><a href="https://www.instagram.com/firstacademy_gj/" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="7" r="1.2" fill="currentColor"/></svg></span><span><b>인스타그램</b><small>@firstacademy_gj</small></span></a></li><li><a href="https://m.place.naver.com/place/1185452955/location" target="_blank" rel="noopener"><span class="i"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.3" fill="currentColor"/></svg></span><span><b>위치안내</b><small>광주 서구 상무중앙로 43 BYC빌딩 6층</small></span></a></li></ul><p class="iosnote" id="iosNote" hidden>아이폰은 사파리 아래 <b>공유 버튼</b> → <b>홈 화면에 추가</b>를 누르면 앱으로 설치돼요.</p><button type="button" class="close" id="acadX">닫기</button></div></div>
+<script>
+{
+const ENC={"keys":[{"id":"5850db0754d5ccf0","s":"l0bkkwXnZ2XEg7qD1zjmAQ==","i":"I9arLzjLnSFO1Wu8","c":"C5++sum9nijaL8pyElAWaJnbi+qHXhM92+uWYx1N4NEgAiGjK9aTMsitA/ndAAwSwBULhucgJXFevsUJkse/2lVmd5H95nB9PNcg8IK/"},{"id":"e8a39b2bf3ceaaa6","s":"bP3v0AxFbCsDp/u9TOjJCw==","i":"C6mcUMCpbywJq2dm","c":"R1YhLoY0sEPeegkWCd1uxrhzpx6P+7ljPtDSP6QCaI2K/lbZXwBdVd5y5zcHq8u2FtoOLqp5ReMJLwkPaQ+eHYignSQVseZCxUZqMoN7MKaHBffhWLGq"},{"id":"cd12c76a56e0090b","s":"4OLScShf7VNstC6RXGwXCA==","i":"yw8J158yA8aHrqrh","c":"93B+WKvNCzXTo2OhcQ/T0n1zYLtwecVd13/2eMkG+H4B8OLP2rm1aGHoHYBHlznqeMTCjxuZlib7yC1vZNJGqkDDCzLzz6Eu+rvXT6kKYdUh/B2jq0q0"},{"id":"a567f59240edfcd2","s":"7wCbR7nRC6kZnXDh1o3LNA==","i":"/nq11IBbt5j8/fSF","c":"eyUvQEM7+AUZd42fHHWKw9Zr/cAHCiBaV35+Jy+BEiIXtQQpgH5+ngqsHLEoPLeHYHn/73eJnvFdy5iNS/uWqV9lpyhQa2aBhxnB6WiBAfTKspRewoRb"}],"i":"vwb8eTrpEWSXyS55","c":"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"};
+const C5=[0,10,34,66,90,100];
+const S=["#f4c63d","#f6d36c","#f2e2b3","#e6d5c8","#d3c1b4","#c4b0a2","#b39d8e","#a38b7b","#93796a"];
+const $=id=>document.getElementById(id);
+const mid=c=>c.slice(1).map((v,i)=>(c[i]+v)/2);
+const M5=mid(C5);
+const lerp=(xs,ys,x)=>{if(x<=xs[0])return ys[0];for(let i=1;i<xs.length;i++)if(x<=xs[i])return ys[i-1]+(x-xs[i-1])/(xs[i]-xs[i-1])*(ys[i]-ys[i-1]);return ys[ys.length-1]};
+const G5=[1,2,3,4,5];
+const pct5=g=>lerp(G5,M5,g);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const fx=v=>(Math.round(v*10)/10).toFixed(1);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function app(U,NAME){
+const RN=r=>r==="전남광주"?"광주·전남":r;
+const ORDER=["전남광주","서울","경기","인천","강원","대전","충북","충남","전북","부산","대구","울산","경북","경남","제주"];
+const JL=["","적정","소신","도전","어려움"];
+function judge(x,cut){if(cut==null)return 0;const d=cut-x;return d>=.3?1:d>=-.1?2:d>=-.5?3:4}
+const tag=(j)=>j?`<span class="tag t${j}">${JL[j]}</span>`:'<span class="tag t0">합격선 없음</span>';
+const flds=t=>t.split('').map(c=>`<span class="fld f${c}">${c==='B'?'제과제빵':'호텔조리'}</span>`).join('');
+
+$('cntU').textContent=new Set(U.map(u=>u[0])).size;
+$('bands').innerHTML=C5.slice(1).map((v,i)=>`<div style="flex:${v-C5[i]};background:${S[i*2]}">${i+1}</div>`).join('');
+$('tReg').innerHTML=ORDER.filter(r=>U.some(u=>u[2]===r)).map(r=>`<option value="${r}">${RN(r)} (${U.filter(u=>u[2]===r).length})</option>`).join('');
+function fillT(sel){const r=$('tReg').value;const l=U.map((u,i)=>[u,i]).filter(([u])=>u[2]===r).sort((a,b)=>(a[0][0]+a[0][1]).localeCompare(b[0][0]+b[0][1],'ko'));$('target').innerHTML=l.map(([u,i])=>`<option value="${i}">${esc(u[0])} ${esc(u[1])}${u[5]==null?'':' · 합격선 '+fx(u[5])}</option>`).join('');if(sel!=null)$('target').value=String(sel)}
+function setT(i){$('tReg').value=U[i][2];fillT(i)}
+const gw=U.findIndex(u=>u[0]==="광주대학교");setT(gw<0?0:gw);
+$('tReg').addEventListener('input',()=>{fillT();run()});
+
+function pair(r,n){const a=$(r),b=$(n);a.addEventListener('input',()=>{b.value=a.value;run()});b.addEventListener('input',()=>{if(b.value!=='')a.value=b.value;run()})}
+pair('avgR','avg');pair('coreR','core');
+['abs','c1','c2','c3','c4','c5','c6','target'].forEach(id=>$(id).addEventListener('input',run));
+
+function diag(){
+ const avg=clamp(+$('avg').value||3,1,5),core=clamp(+$('core').value||3,1,5),abs=Math.max(0,+$('abs').value||0);
+ const ch=k=>$(k).checked;
+ const plus=(ch('c1')?.05:0)+(ch('c2')?.05:0)+(ch('c3')?.07:0)+(ch('c4')?.07:0)+(ch('c5')?.06:0)+(ch('c6')?.04:0);
+ const minus=abs>=10?.3:abs>=4?.15:abs>=1?.05:0;
+ return{avg,core,abs,x:clamp(avg*0.6+core*0.4-plus+minus,1,5),ch};
+}
+let rPage=1;
+function recRows(){return U.map((u,i)=>[u,i,judge(X,u[5])]).filter(r=>r[2]&&r[2]<=2)}
+function recFill(){const rows=recRows(),r=$('rReg').value,cur=$('rUni').value;
+ $('rReg').innerHTML='<option value="">전국</option>'+ORDER.map(g=>{const n=rows.filter(x=>x[0][2]===g).length;return n?`<option value="${g}">${RN(g)} (${n})</option>`:''}).join('');
+ $('rReg').value=rows.some(x=>x[0][2]===r)||r===''?r:'';
+ const rg=$('rReg').value;const us=[...new Set(rows.filter(x=>!rg||x[0][2]===rg).map(x=>x[0][0]))].sort((a,b)=>a.localeCompare(b,'ko'));
+ $('rUni').innerHTML='<option value="">전체 대학</option>'+us.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+ $('rUni').value=us.includes(cur)?cur:'';}
+function recList(){recFill();const rg=$('rReg').value,un=$('rUni').value;
+ const rows=recRows().filter(x=>(!rg||x[0][2]===rg)&&(!un||x[0][0]===un)).sort((a,b)=>a[2]-b[2]||(a[0][2]==='전남광주'?-1:0)-(b[0][2]==='전남광주'?-1:0)||a[0][5]-b[0][5]);
+ const pages=Math.max(1,Math.ceil(rows.length/5));rPage=clamp(rPage,1,pages);
+ $('recN').textContent=rows.length?`${rows.length}개 학과 · 적정권 우선, 합격선 높은 순`:'선택한 조건에는 적정·소신 학과가 없어요. 지역을 넓히거나 아래 보완점을 확인하세요.';
+ $('recL').innerHTML=rows.slice((rPage-1)*5,rPage*5).map(([u,i,j])=>`<li>${tag(j)}<div class="uname">${esc(u[0])}<small>${esc(u[1])} · ${RN(u[2])} ${u[3]} · 합격선 ${fx(u[5])}</small>${acts(i)}</div><button class="pick-btn" type="button" data-i="${i}">목표로 진단</button></li>`).join('');
+ const nums=[];const st=Math.max(1,Math.min(rPage-2,pages-4));for(let n=st;n<=Math.min(pages,st+4);n++)nums.push(n);
+ $('recP').innerHTML=pages<2?'':`<button type="button" data-p="${rPage-1}" ${rPage===1?'disabled':''} aria-label="이전">‹</button>`+nums.map(n=>`<button type="button" data-p="${n}" ${n===rPage?'aria-current="page"':''}>${n}</button>`).join('')+`<button type="button" data-p="${rPage+1}" ${rPage===pages?'disabled':''} aria-label="다음">›</button>`;}
+let X=2.8;
+function run(){
+ const D=diag(),x=D.x,p=pct5(x);X=x;
+ $('idx').innerHTML=fx(x)+'<small>등급</small>';
+ $('pin').style.left=clamp(p,3,97)+'%';
+ $('pinT').textContent='상위 약 '+Math.round(p)+'%';
+ const withCut=U.filter(u=>u[5]!=null);
+ const ok=withCut.filter(u=>judge(x,u[5])<=2);
+ $('verdict').textContent=ok.length?`합격선이 있는 ${withCut.length}개 학과 중 ${ok.length}개 학과가 적정·소신권입니다.`:`합격선이 있는 학과는 모두 도전권이에요. 아래 보완점을 먼저 챙겨 보세요.`;
+ $('stats').innerHTML=`<div><b>상위 ${Math.round(p)}%</b><span>5등급제 분포 속 내 위치</span></div><div><b>${ok.length}개 학과</b><span>적정·소신 학과 (4년제+전문대)</span></div>`;
+ recList();
+ const t=U[+$('target').value]||U[0];const tj=judge(x,t[5]);
+ const items=[];
+ if(t[5]!=null){const need=x-(t[5]-.3);items.push(need>0?`적정권까지 진단 등급을 <b>${fx(need)}등급</b> 더 올려야 해요. 남은 학기는 반영 비중이 큰 국·영·수부터 관리하세요.`:`진단 등급이 참고 합격선보다 여유 있어요. 지금 성적을 유지하면서 학생부 기록을 채우세요.`)}
+ else{const sim=U.filter(u=>u!==t&&u[5]!=null&&u[3]===t[3]&&u[2]===t[2]);const av=sim.length?sim.reduce((s,u)=>s+u[5],0)/sim.length:null;items.push(`올해 신설·개편되었거나 지난해 모집 인원이 적어 공개된 합격선이 없는 학과예요.${av?` 같은 지역 ${t[3]} 관련 학과 평균 합격선은 <b>${fx(av)}등급</b>이니 참고하세요.`:''}`)}
+ if(D.core>D.avg+.2)items.push(`국·영·수(${fx(D.core)})가 전 과목 평균(${fx(D.avg)})보다 낮아요. 주요 교과만 반영하는 대학에서 불리할 수 있습니다.`);
+ if(!D.ch('c3')&&!D.ch('c4'))items.push('제과·제빵기능사가 아직 없어요. 전공 적합성을 보여주는 가장 확실한 기록이니 3학년 전에 취득을 권합니다.');
+ else if(!(D.ch('c3')&&D.ch('c4')))items.push(`${D.ch('c3')?'제빵':'제과'}기능사도 함께 취득하면 실기 준비와 학생부 모두에 도움이 됩니다.`);
+ if(D.abs>=1)items.push(`미인정 출결 ${D.abs}회가 있어요. 출결은 대부분 감점 요소이니 더 생기지 않게 관리하세요.`);
+ if(!D.ch('c1'))items.push('진로희망이 제과제빵·조리로 일관되지 않아요. 남은 학년의 진로 기록을 전공과 연결해 주세요.');
+ if(!D.ch('c2'))items.push('전공 관련 동아리 기록이 없어요. 제과제빵·요리 동아리나 자율 탐구 활동을 추천합니다.');
+ if(!D.ch('c6'))items.push('세부능력 특기사항에 식품·영양·과학 탐구 내용을 남기면 학생부종합 평가에서 유리합니다.');
+ if(!D.ch('c5'))items.push('고교생 제과제빵·요리 경연대회 참가 기록은 면접에서 좋은 이야깃거리가 됩니다.');
+ $('gap').innerHTML=`<h3>${esc(t[0])} ${esc(t[1])} ${tag(tj)}</h3><div class="small">${flds(t[4])}${RN(t[2])} ${t[3]}${t[5]!=null?` · 참고 합격선 <b>${fx(t[5])}등급</b> · 내 진단 ${fx(x)}등급`:''}</div>${acts(+$('target').value)}<ol>${items.slice(0,6).map(s=>`<li>${s}</li>`).join('')}</ol>`;
+ table();
+ afterRun();
+ try{localStorage.setItem('bm-in2',JSON.stringify({a:$('avg').value,c:$('core').value,b:$('abs').value,t:$('target').value}))}catch(e){}
+}
+try{const s=JSON.parse(localStorage.getItem('bm-in2')||'null');if(s&&U[+s.t]){$('avg').value=$('avgR').value=s.a;$('core').value=$('coreR').value=s.c;$('abs').value=s.b;setT(+s.t)}}catch(e){}
+
+let kind="전체",onlyB=false,onlyCut=false,page=1;const PER=10;
+function table(){
+ const q=$('q').value.trim(),rg=$('rg').value;
+ const rows=U.map((u,i)=>[u,i]).filter(([u])=>(kind==="전체"||u[3]===kind)&&(!onlyB||u[4].includes('B'))&&(!onlyCut||u[5]!=null)&&(!rg||u[2]===rg)&&(!q||(u[0]+u[1]).includes(q))).sort((a,b)=>ORDER.indexOf(a[0][2])-ORDER.indexOf(b[0][2])||(a[0][0]+a[0][1]).localeCompare(b[0][0]+b[0][1],'ko'));
+ const pages=Math.max(1,Math.ceil(rows.length/PER));page=clamp(page,1,pages);
+ const view=rows.slice((page-1)*PER,page*PER);
+ $('dbcount').textContent=`검색 결과 ${rows.length}개 학과 · 전국 ${U.length}개 학과 (4년제 ${U.filter(u=>u[3]==='4년제').length}, 전문대 ${U.filter(u=>u[3]==='전문대').length}) · 합격선은 2026학년도 입결을 5등급으로 환산한 참고값`;
+ $('tb').innerHTML=view.length?view.map(([u,i])=>`<tr><td data-l="대학"><b>${esc(u[0])}</b></td><td data-l="학과">${esc(u[1])}</td><td data-l="지역">${RN(u[2])}</td><td data-l="구분">${u[3]}</td><td data-l="분야">${flds(u[4])}</td><td class="n" data-l="참고 합격선">${u[5]==null?'<span class="small">없음</span>':fx(u[5])}</td><td data-l="내 판정">${u[5]==null?'':tag(judge(X,u[5]))} <button class="pick-btn" type="button" data-i="${i}">목표로 진단</button>${acts(i)}</td></tr>`).join(''):'<tr><td colspan="7">검색 결과가 없어요. 다른 이름이나 지역으로 찾아보세요.</td></tr>';
+ const nums=[];const st=Math.max(1,Math.min(page-2,pages-4));for(let n=st;n<=Math.min(pages,st+4);n++)nums.push(n);
+ $('pager').innerHTML=pages<2?'':`<button type="button" data-p="${page-1}" ${page===1?'disabled':''} aria-label="이전 페이지">‹</button>`+nums.map(n=>`<button type="button" data-p="${n}" ${n===page?'aria-current="page"':''}>${n}</button>`).join('')+`<button type="button" data-p="${page+1}" ${page===pages?'disabled':''} aria-label="다음 페이지">›</button>`;
+}
+$('rg').innerHTML='<option value="">전국</option>'+ORDER.map(r=>`<option value="${r}">${RN(r)}</option>`).join('');
+$('pager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;table();$('db').scrollIntoView({block:'start'})});
+$('recL').addEventListener('click',e=>{const b=e.target.closest('.pick-btn');if(!b)return;setT(+b.dataset.i);run();$('gap').scrollIntoView({block:'nearest'})});
+$('recP').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;rPage=+b.dataset.p;recList()});
+$('rReg').addEventListener('input',()=>{$('rUni').value='';rPage=1;recList()});$('rUni').addEventListener('input',()=>{rPage=1;recList()});
+$('tb').addEventListener('click',e=>{const b=e.target.closest('.pick-btn');if(!b)return;setT(+b.dataset.i);run();$('diag').scrollIntoView({block:'start'})});
+document.querySelectorAll('.ck').forEach(b=>b.addEventListener('click',()=>{kind=b.dataset.k;page=1;document.querySelectorAll('.ck').forEach(c=>c.setAttribute('aria-pressed',c===b));table()}));
+document.querySelector('.cf').addEventListener('click',e=>{onlyB=!onlyB;page=1;e.currentTarget.setAttribute('aria-pressed',onlyB);table()});
+document.querySelector('.cc').addEventListener('click',e=>{onlyCut=!onlyCut;page=1;e.currentTarget.setAttribute('aria-pressed',onlyCut);table()});
+$('q').addEventListener('input',()=>{page=1;table()});$('rg').addEventListener('input',()=>{page=1;table()});
+$('rReg').innerHTML='<option value="전남광주">광주·전남</option>';$('rReg').value='전남광주';
+/* ===== 추가 기능: 관심 학과 · 상세 정보 · 학기 기록 · 기능사 · 면접 · 결과 보내기 ===== */
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const KEY=u=>u[0]+'|'+u[1];
+let FAV=new Set(ld('bm-fav',[]));
+const isFav=i=>FAV.has(KEY(U[i]));
+function acts(i){if(!U[i])return'';const on=isFav(i);return`<div class="minis"><button class="mini" type="button" data-d="${i}">상세 정보</button><button class="mini" type="button" data-s="${i}" aria-pressed="${on}">${on?'★ 관심 학과':'☆ 관심 학과'}</button></div>`}
+function togFav(i){const k=KEY(U[i]);FAV.has(k)?FAV.delete(k):FAV.add(k);sv('bm-fav',[...FAV]);run();if(!$('dlg').hidden)openD(i)}
+
+/* 관심 학과 */
+function renderFav(){
+ const rows=U.map((u,i)=>[u,i,judge(X,u[5])]).filter(([u])=>FAV.has(KEY(u))).sort((a,b)=>(a[0][3]==='4년제'?0:1)-(b[0][3]==='4년제'?0:1)||(a[2]||9)-(b[2]||9));
+ const f4=rows.filter(r=>r[0][3]==='4년제'),fc=rows.filter(r=>r[0][3]==='전문대');
+ const n=j=>f4.filter(r=>r[2]===j).length;
+ $('favSum').innerHTML=`<div><b>${f4.length} / 6곳</b><span>4년제 수시 지원 가능 횟수</span></div><div><b>적정 ${n(1)} · 소신 ${n(2)} · 도전 ${n(3)+n(4)}</b><span>4년제 관심 학과 판정</span></div><div><b>${fc.length}곳</b><span>전문대 (지원 횟수 제한 없음)</span></div>`;
+ let tip;
+ if(!rows.length)tip='아직 담은 학과가 없어요. 위 추천 학과나 학과 정보 표에서 ☆ 관심 학과를 눌러 보세요.';
+ else if(f4.length>6)tip=`4년제를 ${f4.length}곳 담았어요. 수시는 6곳까지만 지원할 수 있으니 상담 때 ${f4.length-6}곳을 줄여 보세요.`;
+ else if(f4.length&&n(1)===0)tip='4년제 관심 학과에 적정권이 없어요. 합격 가능성이 높은 적정권 학과를 1~2곳 꼭 넣어 두세요.';
+ else if(f4.length>=3&&n(3)+n(4)>f4.length/2)tip='도전권 학과가 절반을 넘어요. 보통 적정 2 · 소신 2 · 도전 2처럼 나눠 지원하면 안정적이에요.';
+ else tip=`좋아요. 4년제는 적정 2 · 소신 2 · 도전 2처럼 나누면 안정적이고, 전문대는 횟수 제한 없이 함께 지원할 수 있어요.`;
+ $('favTip').textContent=tip;
+ $('favL').innerHTML=rows.length?rows.map(([u,i,j])=>`<li>${tag(j)}<div class="uname">${esc(u[0])}<small>${esc(u[1])} · ${RN(u[2])} ${u[3]}${u[5]!=null?' · 합격선 '+fx(u[5]):''}</small><div class="minis"><button class="mini" type="button" data-d="${i}">상세 정보</button><button class="mini" type="button" data-t="${i}">목표로 진단</button><button class="mini" type="button" data-s="${i}">빼기</button></div></div></li>`).join(''):`<li class="empty" style="display:block">담은 학과가 여기에 표시돼요.</li>`;
+}
+
+/* 대학별 상세 정보 */
+let lastFocus=null;
+function openD(i){const u=U[i];if(!u)return;const j=judge(X,u[5]);
+ const same=U.map((v,k)=>[v,k]).filter(([v,k])=>v[0]===u[0]&&k!==i);
+ const need=u[5]!=null?X-(u[5]-.3):null;
+ const link=u[3]==='4년제'?`<a class="mini" href="https://www.adiga.kr/man/sch/searchView.do?menuId=PCMANSCH5001&checkMiss=1&search=${encodeURIComponent(u[0])}" target="_blank" rel="noopener">대학어디가에서 모집요강 보기</a>`:`<a class="mini" href="https://www.procollege.kr/" target="_blank" rel="noopener">전문대학포털에서 모집요강 보기</a>`;
+ const on=isFav(i);
+ $('dlgC').innerHTML=`<button class="dlgx" type="button" id="dlgX" aria-label="닫기">×</button><div class="small">${RN(u[2])} · ${u[3]}</div><h3 id="dlgT">${esc(u[0])}</h3><p style="margin:4px 0 0;font-weight:500">${esc(u[1])}</p><div style="margin-top:8px">${flds(u[4])}${tag(j)}</div>
+ <dl><dt>참고 합격선</dt><dd>${u[5]!=null?fx(u[5])+'등급 (5등급제 환산)':'공개된 합격선 없음 (신설·개편 또는 소수 모집)'}</dd>
+ <dt>기준 전형</dt><dd>${u[5]!=null?'2026학년도 '+esc(u[6]||(u[3]==='4년제'?'학생부교과':'수시1차 일반전형')):'-'}</dd>
+ <dt>내 진단 등급</dt><dd>${fx(X)}등급</dd>
+ <dt>적정권까지</dt><dd>${need==null?'같은 지역 비슷한 학과 합격선을 참고하세요':need>0?fx(need)+'등급 더 올리기':'이미 적정권이에요'}</dd>
+ <dt>원서접수</dt><dd>${u[3]==='4년제'?'2028 수시 2027년 9월 20일부터 (대학별 3일 이상)':'2028 수시1차는 대학별 모집요강의 일정 확인'}</dd></dl>
+ ${same.length?`<div class="small"><b>같은 대학의 다른 관련 학과</b></div><ul class="same">${same.map(([v,k])=>`<li>${esc(v[1])}${v[5]!=null?' · '+fx(v[5]):''} <button class="mini" type="button" data-d="${k}">보기</button></li>`).join('')}</ul>`:''}
+ <div class="minis" style="margin-top:16px"><button class="mini" type="button" data-s="${i}" aria-pressed="${on}">${on?'★ 관심 학과':'☆ 관심 학과'}</button><button class="mini" type="button" data-t="${i}">목표로 진단</button>${link}</div>
+ <p class="note">합격선은 참고 자료예요. 지원 전 대학 모집요강을 꼭 확인하세요.</p>`;
+ if($('dlg').hidden){lastFocus=document.activeElement;$('dlg').hidden=false;document.body.style.overflow='hidden'}
+ $('dlgX').focus();
+}
+function closeD(){$('dlg').hidden=true;document.body.style.overflow='';try{lastFocus&&lastFocus.focus({preventScroll:true})}catch(e){}}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')||e.target.closest('#dlgX'))closeD()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dlg').hidden)closeD()});
+document.addEventListener('click',e=>{
+ const s=e.target.closest('[data-s]'),d=e.target.closest('[data-d]'),t=e.target.closest('[data-t]');
+ if(s){togFav(+s.dataset.s)}else if(d){openD(+d.dataset.d)}else if(t){const i=+t.dataset.t;if(!$('dlg').hidden)closeD();setT(i);run();$('gap').scrollIntoView({block:'center'})}
+});
+
+/* 학기별 성적 기록 */
+const SEMS=['1-1','1-2','2-1','2-2','3-1'];
+let SEMD=ld('bm-sem',{});
+function renderSem(){
+ const cur=$('semSel').value;
+ $('semSel').innerHTML=SEMS.map(k=>`<option value="${k}">${k.replace('-','학년 ')}학기${SEMD[k]?' (저장됨)':''}</option>`).join('');
+ $('semSel').value=cur&&SEMS.includes(cur)?cur:(SEMS.find(k=>!SEMD[k])||'3-1');
+ const xs=k=>40+SEMS.indexOf(k)*65,ys=g=>18+(g-1)*30;
+ let g='';for(let v=1;v<=5;v++)g+=`<line x1="30" x2="330" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="22" y="${ys(v)+4}" font-size="11" text-anchor="end" fill="var(--sub)">${v}</text>`;
+ SEMS.forEach(k=>g+=`<text x="${xs(k)}" y="164" font-size="11" text-anchor="middle" fill="var(--sub)">${k}</text>`);
+ const ks=SEMS.filter(k=>SEMD[k]);
+ [['a','var(--rasp)'],['c','var(--mid)']].forEach(([f,c])=>{if(ks.length>1)g+=`<polyline fill="none" stroke="${c}" stroke-width="3" points="${ks.map(k=>xs(k)+','+ys(+SEMD[k][f])).join(' ')}"/>`;ks.forEach(k=>g+=`<circle cx="${xs(k)}" cy="${ys(+SEMD[k][f])}" r="4.5" fill="${c}"/>`)});
+ if(!ks.length)g+=`<text x="180" y="82" font-size="13" text-anchor="middle" fill="var(--sub)">저장한 학기가 여기에 그려져요</text>`;
+ $('semChart').innerHTML=g;
+ $('semList').innerHTML=ks.length?ks.map(k=>`<li><span><b>${k}</b> · 전 과목 ${fx(+SEMD[k].a)} · 국영수 ${fx(+SEMD[k].c)}</span><button class="mini" type="button" data-sd="${k}">삭제</button></li>`).join(''):'<li class="empty" style="display:block">아직 저장한 학기가 없어요.</li>';
+}
+function semTrend(){const ks=SEMS.filter(k=>SEMD[k]);if(ks.length<2)return'';const a=+SEMD[ks[ks.length-2]].a,b=+SEMD[ks[ks.length-1]].a,d=a-b;return Math.abs(d)<.05?'지난 학기와 비슷해요':d>0?`지난 학기보다 ${fx(d)}등급 올랐어요`:`지난 학기보다 ${fx(-d)}등급 내려갔어요`}
+$('semSave').addEventListener('click',()=>{const k=$('semSel').value;SEMD[k]={a:fx(clamp(+$('avg').value||3,1,5)),c:fx(clamp(+$('core').value||3,1,5))};sv('bm-sem',SEMD);renderSem();$('semMsg').textContent=`${k} 성적을 저장했어요. ${semTrend()}`;buildSum()});
+$('semList').addEventListener('click',e=>{const b=e.target.closest('[data-sd]');if(!b)return;delete SEMD[b.dataset.sd];sv('bm-sem',SEMD);$('semMsg').textContent='';renderSem();buildSum()});
+
+/* 제과·제빵기능사 체크리스트 */
+const CKS=['큐넷 필기 원서접수','필기 이론·기출문제 공부','필기 합격 (60점 이상)','실기 과제 연습','큐넷 실기 원서접수','실기 합격 (60점 이상)'];
+let CK=ld('bm-cert',{0:[],1:[]});
+function renderCk(){[0,1].forEach(t=>{const a=CK[t]||[];const n=CKS.filter((_,k)=>a[k]).length;
+ $('ck'+t).innerHTML=CKS.map((c,k)=>`<label><input type="checkbox" data-ck="${t}-${k}" ${a[k]?'checked':''}>${c}</label>`).join('');
+ $('pb'+t).style.width=(n/CKS.length*100)+'%';$('cp'+t).innerHTML=n===CKS.length?'<b>취득 완료!</b>':`${CKS.length}단계 중 <b>${n}단계</b> 완료`;})}
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(!c)return;const[t,k]=c.dataset.ck.split('-').map(Number);(CK[t]=CK[t]||[])[k]=c.checked;sv('bm-cert',CK);renderCk();
+ if(k===CKS.length-1&&c.checked){const id=t===0?'c3':'c4';if(!$(id).checked){$(id).checked=true;run()}}else buildSum()});
+
+/* 면접 예상 질문 */
+const QB=[
+ ['지원 동기','우리 학과에 지원한 이유를 1분 안에 말해 보세요.'],['지원 동기','여러 대학 중 우리 대학을 선택한 이유는 무엇인가요?'],['지원 동기','제과제빵에 관심을 갖게 된 계기는 무엇인가요?'],['지원 동기','입학하면 가장 배우고 싶은 수업은 무엇인가요?'],
+ ['전공 이해','제과와 제빵의 차이를 설명해 보세요.'],['전공 이해','빵 반죽에서 발효가 왜 중요한지 말해 보세요.'],['전공 이해','최근 관심 있게 본 디저트나 베이커리 트렌드를 소개해 보세요.'],['전공 이해','식품 위생에서 가장 중요하다고 생각하는 것은 무엇인가요?'],['전공 이해','기능사를 준비하며 가장 어려웠던 품목과 해결 방법은 무엇인가요?'],
+ ['인성','함께 작업하다 의견이 맞지 않았던 경험과 해결 과정을 말해 보세요.'],['인성','실수했을 때 어떻게 대처했는지 경험을 들어 말해 보세요.'],['인성','본인의 장점과 단점을 하나씩 말해 보세요.'],['인성','주방 일은 체력과 인내가 필요해요. 어떻게 준비하고 있나요?'],
+ ['경험','학생부에 있는 활동 중 가장 기억에 남는 것은 무엇인가요?'],['경험','동아리나 대회에서 만든 제품 하나를 소개해 보세요.'],['경험','만들다가 실패했던 빵이나 과자와 그 이유를 말해 보세요.'],['경험','학원에서 배운 것 중 학교 공부와 연결된 경험이 있나요?'],
+ ['진로','졸업 후 어떤 일을 하고 싶나요?'],['진로','10년 뒤 본인의 모습을 그려 보세요.'],['진로','창업과 취업 중 무엇을 원하고, 그 이유는 무엇인가요?'],['진로','나만의 빵이나 디저트를 만든다면 어떤 제품인가요?'],['진로','마지막으로 하고 싶은 말이 있나요?']];
+const QC=['전체',...new Set(QB.map(q=>q[0]))];
+let qCat='전체',qi=0,MEMO=ld('bm-memo',{}),tmr=null,left=60;
+const qList=()=>QB.map((q,k)=>k).filter(k=>qCat==='전체'||QB[k][0]===qCat);
+function showQ(){const l=qList();if(!l.includes(qi))qi=l[0];const p=l.indexOf(qi);
+ $('ivC').textContent=QB[qi][0];$('ivQ').textContent=QB[qi][1];$('ivN').textContent=`${qCat} 질문 ${p+1} / ${l.length}`;
+ $('ivM').value=MEMO[qi]||'';const m=Object.keys(MEMO).filter(k=>MEMO[k]).length;$('ivS').textContent=`답변을 메모한 질문 ${m}개 / 전체 ${QB.length}개`;
+ $('ivCat').innerHTML=QC.map(c=>`<button class="mini" type="button" data-qc="${c}" aria-pressed="${c===qCat}">${c}</button>`).join('');stopT()}
+function stopT(){clearInterval(tmr);tmr=null;left=60;$('ivClock').textContent='1:00';$('ivClock').classList.remove('on');$('ivT').textContent='1분 타이머 시작';$('ivT').setAttribute('aria-pressed','false')}
+$('ivCat').addEventListener('click',e=>{const b=e.target.closest('[data-qc]');if(!b)return;qCat=b.dataset.qc;showQ()});
+$('ivNext').addEventListener('click',()=>{const l=qList();qi=l[(l.indexOf(qi)+1)%l.length];showQ()});
+$('ivPrev').addEventListener('click',()=>{const l=qList();qi=l[(l.indexOf(qi)-1+l.length)%l.length];showQ()});
+$('ivRand').addEventListener('click',()=>{const l=qList().filter(k=>k!==qi);if(l.length)qi=l[Math.floor(Math.random()*l.length)];showQ()});
+$('ivT').addEventListener('click',()=>{if(tmr){stopT();return}$('ivT').textContent='멈추기';$('ivT').setAttribute('aria-pressed','true');$('ivClock').classList.add('on');
+ tmr=setInterval(()=>{left--;$('ivClock').textContent=`0:${String(Math.max(0,left)).padStart(2,'0')}`;if(left<=0){clearInterval(tmr);tmr=null;$('ivClock').textContent='시간 끝';$('ivT').textContent='다시 시작';$('ivT').setAttribute('aria-pressed','false');left=60}},1000)});
+$('ivM').addEventListener('input',()=>{MEMO[qi]=$('ivM').value;if(!MEMO[qi])delete MEMO[qi];sv('bm-memo',MEMO);const m=Object.keys(MEMO).length;$('ivS').textContent=`답변을 메모한 질문 ${m}개 / 전체 ${QB.length}개`;buildSum()});
+
+/* 결과 보내기 */
+if(!NAME){$('sNameBox').hidden=false;$('sName').value=ld('bm-name','');$('sName').addEventListener('input',()=>{sv('bm-name',$('sName').value.trim());buildSum()})}
+function buildSum(){
+ const D=diag(),p=Math.round(pct5(D.x)),t=U[+$('target').value]||U[0],tj=judge(D.x,t[5]);
+ const nm=NAME||($('sName').value.trim())||'(이름 미입력)';
+ const d=new Date();const ds=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
+ const C=[['c1','진로 일관'],['c2','전공 동아리'],['c3','제과기능사'],['c4','제빵기능사'],['c5','대회 수상'],['c6','세특 탐구']];
+ const fav=U.map((u,i)=>[u,judge(D.x,u[5])]).filter(([u])=>FAV.has(KEY(u)));
+ const ks=SEMS.filter(k=>SEMD[k]);
+ const gaps=[...$('gap').querySelectorAll('li')].slice(0,3).map((li,k)=>`  ${k+1}. ${li.textContent}`);
+ const ckn=t=>CKS.filter((_,k)=>(CK[t]||[])[k]).length;
+ const L=[`[제과제빵 입시맵 진단 결과] ${ds}`,`학생: ${nm}`,'',
+  `■ 성적: 전 과목 ${fx(D.avg)} / 국영수 ${fx(D.core)} / 미인정 출결 ${D.abs}회`,
+  `■ 학생부: ${C.map(([k,n])=>n+(D.ch(k)?' O':' X')).join(', ')}`,
+  `■ 진단 등급: ${fx(D.x)}등급 (상위 약 ${p}%)`,
+  `■ 목표: ${t[0]} ${t[1]} → ${tj?JL[tj]:'합격선 없음'}${t[5]!=null?` (참고 합격선 ${fx(t[5])})`:''}`,
+  `■ 관심 학과 ${fav.length}곳 (4년제 ${fav.filter(f=>f[0][3]==='4년제').length}/6)`,
+  ...(fav.length?fav.map(([u,j])=>`  - [${j?JL[j]:'합격선 없음'}] ${u[0]} ${u[1]}`):['  - 아직 없음']),
+  `■ 학기별 성적: ${ks.length?ks.map(k=>`${k} ${fx(+SEMD[k].a)}/${fx(+SEMD[k].c)}`).join(' → '):'기록 없음'}${semTrend()?' ('+semTrend()+')':''}`,
+  `■ 보완할 점`,...(gaps.length?gaps:['  - 없음']),
+  `■ 기능사 준비: 제과 ${ckn(0)}/${CKS.length}단계, 제빵 ${ckn(1)}/${CKS.length}단계`,
+  `■ 면접 연습: 답변 메모 ${Object.keys(MEMO).length}개`,'',
+  '상담 예약: https://url.kr/9nlh29'];
+ $('sumT').value=L.join('\n');
+}
+$('sumCopy').addEventListener('click',async()=>{buildSum();const v=$('sumT').value;let ok=false;
+ try{await navigator.clipboard.writeText(v);ok=true}catch(e){}
+ if(!ok){try{const ta=$('sumT');ta.removeAttribute('readonly');ta.focus();ta.select();ta.setSelectionRange(0,v.length);ok=document.execCommand('copy');ta.setAttribute('readonly','')}catch(e){}}
+ $('sumMsg').textContent=ok?'복사했어요. 카톡으로 보내기를 눌러 채팅방에 붙여넣어 보내세요.':'자동 복사가 안 돼요. 오른쪽 글을 길게 눌러 전체 선택 후 복사해 주세요.'});
+
+$('smsGo').addEventListener('click',()=>{buildSum();const v=$('sumT').value;let ok=false;
+ try{const t=document.createElement('textarea');t.value=v;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();t.setSelectionRange(0,v.length);ok=document.execCommand('copy');t.remove()}catch(e){}
+ if(!ok){try{navigator.clipboard.writeText(v).then(()=>{$('sumMsg').textContent='진단 결과를 복사했어요. 열린 카톡 채팅방에 붙여넣고 이름과 연락처를 함께 보내세요.'})}catch(e){}}
+ $('sumMsg').textContent=ok?'진단 결과를 복사했어요. 열린 카톡 채팅방에 붙여넣고 이름과 연락처를 함께 보내세요.':'카톡이 열리면 먼저 결과 복사하기를 누른 뒤 채팅방에 붙여넣어 주세요.'});
+function afterRun(){renderFav();buildSum()}
+renderSem();renderCk();showQ();
+
+run();
+}
+/*NEWS_START*/const NEWS_UPDATED="2026-11-29";const NEWS=[{"d": "2026-11-17", "c": "일정", "t": "수능 뒤 가채점 결과로 수시 최저·정시 지원 조합 점검", "s": "가채점으로 수시 최저 충족 여부를 먼저 보고, 정시는 대학별 반영 비율·가산점을 따져 가·나·다군 조합을 짜야 해요.", "u": "https://kbmaeil.com/article/20261117500568", "src": "경북매일"}, {"d": "2026-11-10", "c": "학과 소식", "t": "용인예술과학대 호텔제과제빵과, 월드푸드 챔피언십 27명 전원 수상", "s": "10월 31일 서울 aT센터 대회에서 13개 팀이 금상 7개, 은상 5개 등을 받았어요.", "u": "https://www.cnbnews.com/news/articleView.html?idxno=1023163", "src": "CNB뉴스"}, {"d": "2026-11-04", "c": "일정", "t": "2027 정시 원서접수 1월 4~7일, 대학별 3일 이상", "s": "가·나·다군에서 한 번씩 최대 3곳 지원, 최초 합격자 발표는 2월 5일까지예요.", "u": "https://bluesharehub.com/?p=32095", "src": "블루쉐어허브"}, {"d": "2026-10-29", "c": "학과 소식", "t": "계명문화대 호텔조리전공, 2026 향토식문화대전 대상", "s": "해산물 라이브 부문 2학년 팀이 서울시장상을 받고, 가금류·돼지안심 부문에서도 금상을 받았어요.", "u": "https://kbmaeil.com/article/20261029500355", "src": "경북매일"}, {"d": "2026-10-27", "c": "학과 소식", "t": "국립목포대 외식조리제빵과, 광주·전남 제과제빵 경진대회 전원 입상", "s": "김대중컨벤션센터에서 열린 제20회 대회에 나간 5개 팀 9명이 모두 은·동상을 받았고, 그중 7명이 1학년이에요.", "u": "https://www.jeonmae.co.kr/news/articleView.html?idxno=1305559", "src": "전국매일신문"}, {"d": "2026-10-22", "c": "5등급제", "t": "2028 주요대 교과전형, 졸업생 지원 제한 확대", "s": "내신 5등급제가 처음 적용되는 2028 입시에서 주요 14개 대학 중 12곳이 교과전형 졸업생 지원을 제한해요.", "u": "https://www.metroseoul.co.kr/article/20261022500316", "src": "메트로신문"}, {"d": "2026-10-19", "c": "학과 소식", "t": "호남대 외식조리베이커리학과, 전국 학생 빵·과자 경연대회 대상", "s": "광주 호남대 2학년 학생이 아카데코 2026 케이크 부문에서 38명 중 1위를 했어요.", "u": "https://dhnews.co.kr/news/view/1065589999484635", "src": "대학저널"}, {"d": "2026-09-23", "c": "5등급제", "t": "2028 정시, 학생부·교과 반영 대학 크게 늘어", "s": "서울대 교과평가 40%, 고려대 20% 등 정시에서도 내신을 보는 대학이 많아져 '자퇴 후 수능 올인'은 신중해야 해요.", "u": "https://news.mtn.co.kr/news-detail/2026092320214375492", "src": "머니투데이방송"}, {"d": "2026-09-17", "c": "학과 소식", "t": "부산보건대 호텔제과제빵과, 2027 신입생 80명 모집", "s": "SPC 에꼴 르노뜨르 등 업계 강연을 열며 수시 모집을 진행했어요.", "u": "https://www.fnnews.com/news/202609172110137201", "src": "파이낸셜뉴스"}, {"d": "2026-05-21", "c": "일정", "t": "2028 전문대 16만 1천여 명 선발, 수시 비중 91.6%", "s": "전문대 신입생 대부분을 수시로 뽑고, 외식·조리 분야는 1만 299명을 모집해요. 수시에 합격하면 정시 지원은 할 수 없어요.", "u": "https://dhnews.co.kr/news/view/1065582009792349", "src": "대학저널"}, {"d": "2026", "c": "일정", "t": "2023년 2월 이전 졸업생은 학생부 온라인 제공 직접 신청", "s": "12월 22일부터 1월 7일 오후 6시까지 대입전형자료 온라인 생성 신청을 해야 해요.", "u": "https://www.yugacrew.com/crewletter/jungsi-application-period-2027", "src": "유가크루"}, {"d": "2026", "c": "학과 소식", "t": "우송정보대 '성심당과' 2027학년도 2년제 정규 학과로", "s": "1년 과정이던 성심당반이 정식 학과가 되어, 올해 고3부터 입학 단계에서 지원할 수 있어요.", "u": "https://www.wikitree.co.kr/articles/1148925", "src": "위키트리"}];/*NEWS_END*/
+$('newsUpd').textContent=NEWS_UPDATED.replace(/-/g,'.');
+const NPP=5;let nPg=1;
+function renderNews(){const tot=Math.max(1,Math.ceil(NEWS.length/NPP));nPg=Math.min(Math.max(1,nPg),tot);
+$('news').innerHTML=NEWS.slice((nPg-1)*NPP,nPg*NPP).map(n=>`<li><div class="nm"><span class="nc">${esc(n.c)}</span><time>${esc(n.d.replace(/-/g,'.'))}</time></div><a href="${esc(n.u)}" target="_blank" rel="noopener"><b>${esc(n.t)}</b></a><p>${esc(n.s)}</p><small>${esc(n.src)}</small></li>`).join('');
+const pg=$('newsPager');if(tot<2){pg.innerHTML='';return}
+let h=`<button type="button" data-np="${nPg-1}" ${nPg===1?'disabled':''} aria-label="이전 페이지">‹</button>`;
+for(let i=1;i<=tot;i++)h+=`<button type="button" data-np="${i}" ${i===nPg?'aria-current="page"':''}>${i}</button>`;
+h+=`<button type="button" data-np="${nPg+1}" ${nPg===tot?'disabled':''} aria-label="다음 페이지">›</button>`;pg.innerHTML=h}
+$('newsPager').addEventListener('click',e=>{const b=e.target.closest('[data-np]');if(!b||b.disabled)return;nPg=+b.dataset.np;renderNews();$('newsSec').scrollIntoView({block:'start'})});
+renderNews();
+(async()=>{try{const SID="1AEtci8IfOZalFZ0FxrS6Lx_JklbdT6yEfh05-TZe-xE",TAB="입시맵";const get=async n=>{const r=await fetch(`https://docs.google.com/spreadsheets/d/${SID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(n)}`,{cache:"no-store"});const t=await r.text();const j=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1));return(j.table.rows||[]).map(x=>(x.c||[]).map(v=>v&&v.v!=null?String(v.v).trim():""))};const rows=(await get(TAB)).filter(r=>r[2]&&r[4]&&r[0]!=="날짜").map(r=>({d:r[0],c:r[1]||"소식",t:r[2],s:r[3]||"",u:r[4],src:r[5]||""}));if(rows.length){rows.sort((a,b)=>b.d.localeCompare(a.d));NEWS.splice(0,NEWS.length,...rows);nPg=1;renderNews()}const up=(await get("갱신일")).find(r=>r[0]===TAB);if(up&&up[1])$("newsUpd").textContent=up[1].replace(/-/g,".")}catch(e){}})();
+const E=[
+ ["2026-12-11",null,"2027 수능 성적 발표","성적표 받은 뒤 정시 지원 전략 확정"],
+ ["2026-12-22","2027-01-07","졸업생 학생부 온라인 생성 신청","2023년 2월 이전 졸업자는 직접 신청 필요"],
+ ["2027-01-04","2027-01-07","2027 정시 원서접수","대학별로 이 기간 중 3일 이상 접수"],
+ ["2027-01-11","2027-01-17","정시 가군 전형","실기·면접이 있는 학과는 이 기간에 진행"],
+ ["2027-01-18","2027-01-24","정시 나군 전형",""],
+ ["2027-01-25","2027-01-31","정시 다군 전형",""],
+ ["2027-02-05",null,"정시 합격자 발표 마감",""],
+ ["2027-02-10","2027-02-12","정시 합격자 등록",""],
+ ["2027-02-19","2027-02-26","추가모집","미충원 학과 추가 선발"],
+ ["2027-09-20",null,"2028 수시 원서접수 시작","내신 5등급제가 처음 적용되는 입시"]
+];
+const now=new Date();now.setHours(0,0,0,0);
+const p2=d=>{const t=new Date(d+"T00:00:00");return(t.getMonth()+1)+"."+t.getDate()};
+$('today').textContent=`${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+$('days').innerHTML=E.map(([a,b,t,s])=>{const st=new Date(a+"T00:00:00"),en=new Date((b||a)+"T00:00:00");const dd=Math.round((st-now)/864e5);const past=en<now;const live=st<=now&&now<=en;const lab=past?"종료":live?"진행 중":"D-"+dd;return`<li class="${past?'past':''}"><span class="d">${p2(a)}${b?'–'+p2(b):''}</span><div>${t}${s?`<small>${s}</small>`:''}</div><span class="dd">${lab}</span></li>`}).join('');
+
+
+const b64=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function openData(code){const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bm|'+code)))].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16);const e=ENC.keys.find(k=>k.id===id);if(!e)throw new Error('no');const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);const wk=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(e.s),iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);const w=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(e.i)},wk,b64(e.c))));const dk=await crypto.subtle.importKey('raw',b64(w.k),'AES-GCM',false,['decrypt']);const U=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(ENC.i)},dk,b64(ENC.c))));return{U,n:w.n}}
+let opened=false;
+async function unlock(code,silent){if(opened)return true;try{const R=await openData(code.trim()),U=R.U;opened=true;if(R.n){$('who').textContent=R.n+' 수강생 전용';$('who').hidden=false}$('lock').hidden=true;$('diag').hidden=false;$('db').hidden=false;document.querySelectorAll('.locked').forEach(x=>x.hidden=false);document.querySelectorAll('.menu a[data-h]').forEach(a=>a.setAttribute('href',a.dataset.h));try{localStorage.setItem('bm-code',code.trim())}catch(e){}app(U,R.n||'');return true}catch(e){if(!silent){$('lockMsg').textContent='코드가 맞지 않아요. 학원에서 받은 수강생 코드를 확인해 주세요.'}try{if(silent)localStorage.removeItem('bm-code')}catch(_){}return false}}
+document.querySelectorAll('.menu a').forEach(a=>{const h=a.getAttribute('href');if(['#diag','#sem','#db','#fav','#cert','#iv','#send'].includes(h)){a.dataset.h=h;a.setAttribute('href','#lock')}});
+$('lockForm').addEventListener('submit',async e=>{e.preventDefault();$('lockMsg').textContent='확인 중…';const ok=await unlock($('lockCode').value.toLowerCase());if(ok)$('diag').scrollIntoView({block:'start'})});
+{const mn=$('menu'),links=[...mn.querySelectorAll('a')];const ids=['diag','sem','db','fav','schedule','cert','iv','newsSec','send'];let cur='';
+const mark=()=>{const y=window.scrollY+140;let id='';for(const k of ids){const el=$(k);if(!el||el.offsetParent===null)continue;const t=el.getBoundingClientRect().top+window.scrollY;if(t<=y)id=k}
+ if(window.innerHeight+window.scrollY>=document.body.scrollHeight-4){const vis=ids.filter(k=>$(k)&&$(k).offsetParent!==null);id=vis[vis.length-1]||id}
+ if(id===cur)return;cur=id;links.forEach(a=>{const on=(a.dataset.h||a.getAttribute('href'))==='#'+id;a.classList.toggle('on',on);if(on){a.setAttribute('aria-current','true');mn.scrollTo({left:a.offsetLeft-mn.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}else a.removeAttribute('aria-current')})};
+window.addEventListener('scroll',mark,{passive:true});window.addEventListener('resize',mark);setTimeout(mark,500)}
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+const toTop=()=>{if(location.hash&&location.hash!=='#top')return;window.scrollTo(0,0);try{document.body.firstElementChild.scrollIntoView({block:'start',behavior:'instant'})}catch(e){}};
+toTop();window.addEventListener('load',()=>{toTop();setTimeout(toTop,300);setTimeout(toTop,1200)});
+{const t0=Date.now();let touched=false;const mark=()=>{touched=true};['touchstart','wheel','keydown','mousedown','pointerdown'].forEach(ev=>window.addEventListener(ev,mark,{passive:true,once:true}));window.addEventListener('scroll',()=>{if(!touched&&Date.now()-t0<6000&&window.scrollY>0&&(!location.hash||location.hash==='#top'))window.scrollTo(0,0)},{passive:true});}
+try{const c=localStorage.getItem('bm-code');if(c)unlock(c,true).then(toTop)}catch(e){}
+
+}
+</script>
+<script>
+{const mn=document.getElementById('menu'),L=document.querySelector('nav .mar.l'),R=document.querySelector('nav .mar.r');
+[L,R].forEach(b=>{const t=b.textContent;b.textContent='';const sp=document.createElement('span');sp.textContent=t;b.appendChild(sp)});
+const up=()=>{const max=mn.scrollWidth-mn.clientWidth;L.hidden=mn.scrollLeft<=4;R.hidden=max<=4||mn.scrollLeft>=max-4};
+mn.addEventListener('scroll',up,{passive:true});window.addEventListener('resize',up);window.addEventListener('load',up);setTimeout(up,300);up();
+L.addEventListener('click',()=>mn.scrollBy({left:-mn.clientWidth*.6,behavior:'smooth'}));R.addEventListener('click',()=>mn.scrollBy({left:mn.clientWidth*.6,behavior:'smooth'}));}
+</script>
+<script>
+{const $$=id=>document.getElementById(id);
+const bar=document.querySelector(".tabbar"),links=[...bar.querySelectorAll("[data-go]")];
+bar.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();let id=a.dataset.go;let el=$$(id);if(!el||el.hidden||el.offsetParent===null){el=$$("lock");id="lock"}if(id==="top")window.scrollTo({top:0,behavior:"smooth"});else el&&el.scrollIntoView({behavior:"smooth",block:"start"})});
+const mark=()=>{const y=window.scrollY+160;let cur="top";for(const a of links){const el=$$(a.dataset.go);if(!el||el.offsetParent===null||a.dataset.go==="top")continue;if(el.getBoundingClientRect().top+window.scrollY<=y)cur=a.dataset.go}links.forEach(a=>{const on=a.dataset.go===cur;a.classList.toggle("on",on);on?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current")})};
+window.addEventListener("scroll",mark,{passive:true});setTimeout(mark,400);mark();
+const sh=$$("acad");let back=null;const openS=()=>{back=document.activeElement;sh.hidden=false;document.body.style.overflow="hidden";$$("acadX").focus()};const closeS=()=>{sh.hidden=true;document.body.style.overflow="";try{back&&back.focus({preventScroll:true})}catch(e){}};
+$$("acadBtn").addEventListener("click",openS);$$("acadX").addEventListener("click",closeS);sh.addEventListener("click",e=>{if(e.target===sh)closeS()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sh.hidden)closeS()});
+const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;let dp=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;if(!standalone)$$("instRow").hidden=false});
+$$("instBtn").addEventListener("click",async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$$("instRow").hidden=true});
+window.addEventListener("appinstalled",()=>{$$("instRow").hidden=true});
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))$$("iosNote").hidden=false;
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}
+</script>
+</body>
+</html>
